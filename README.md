@@ -1,5 +1,5 @@
 # SH Constructions
-Upload the extracted files to the root of your GitHub repository. In Settings → Pages select Deploy from a branch, main, and /(root), then save. The website uses relative asset paths and needs no build.
+Static website for GitHub Pages. Publish the main branch from the repository root.
  
-## Activate the enquiry form
-After publication, open Contact and send a test enquiry. Open the activation email in the business inbox and confirm the form. Then send a second test and verify that the name, email and project details arrive. Check spam if needed. FormSubmit processes the form fields. The destination is set in the form action in index.html.
+## Enquiries
+The form opens WhatsApp with the visitor's details ready to send. To enable inbox delivery, obtain the random FormSubmit identifier for the verified business inbox and set data-form-token on the enquiry form in index.html. Use only the provider's public form identifier. Keep the recipient address and activation email private. Once configured, submit a test from the published site and verify receipt.
