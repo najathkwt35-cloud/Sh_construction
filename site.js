@@ -1,19 +1,30 @@
-const pages = [...document.querySelectorAll('main > section')];
-function navigate() {
-  const page = pages.find(item => '#' + item.id === location.hash) || pages[0];
-  for (const item of pages) {
-    item.hidden = item !== page;
-    item.classList.toggle('active', item === page);
-  }
-  for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === '#' + page.id) link.setAttribute('aria-current', 'page');
+const sections = [...document.querySelectorAll('main > section')];
+const navigation = document.querySelectorAll('nav a');
+const header = document.querySelector('header');
+
+function highlightSection() {
+  const threshold = header.offsetHeight + window.innerHeight * 0.25;
+  const current = sections.filter(section => section.getBoundingClientRect().top <= threshold).pop() || sections[0];
+  for (const link of navigation) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
-  document.title = page.id[0].toUpperCase() + page.id.slice(1) + ' · SH Constructions';
-  window.scrollTo(0, 0);
 }
-addEventListener('hashchange', navigate);
-navigate();
+addEventListener('scroll', highlightSection, { passive: true });
+addEventListener('resize', highlightSection);
+highlightSection();
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('arrived');
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+  for (const section of sections) observer.observe(section);
+}
 
 const enquiry = document.querySelector('#enquiry');
 const sendButton = document.querySelector('#send-enquiry');
@@ -26,7 +37,7 @@ if (/^[a-z0-9_-]+$/i.test(formToken)) {
     event.preventDefault();
     const fields = new FormData(enquiry);
     const message = ['Website enquiry', fields.get('name'), fields.get('email'), fields.get('message')].join('\n');
-    window.location.assign('https://wa.me/94759891010?text=' + encodeURIComponent(message));
+    window.location.assign(document.querySelector('a[href^="https://wa.me/"]').href + '?text=' + encodeURIComponent(message));
   });
 }
 sendButton.disabled = false;
