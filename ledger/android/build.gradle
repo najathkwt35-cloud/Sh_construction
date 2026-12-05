@@ -1,0 +1,25 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+android {
+    namespace 'lk.shconstructions.accounts'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'lk.shconstructions.accounts'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+}
+
+def ledgerAssets = tasks.register('copyLedgerAssets', Sync) {
+    from(project.rootDir.parentFile) {
+        include 'index.html', 'style.css', 'mark.webp', 'store.js', 'reports.js', 'workbook.js', 'app.js'
+    }
+    into(layout.buildDirectory.dir('generated/ledgerAssets'))
+}
+
+android.sourceSets.main.assets.srcDir(ledgerAssets)

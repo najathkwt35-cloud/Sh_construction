@@ -1,0 +1,73 @@
+name: Build ledger apps
+
+on:
+  push:
+    paths:
+      - 'ledger/**'
+      - '.github/workflows/ledger-apps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: gradle -p ledger/android assembleDebug
+      - run: cp ledger/android/build/outputs/apk/debug/*.apk SH-Daily-Accounts-Android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SH-Daily-Accounts-Android
+          path: SH-Daily-Accounts-Android.apk
+          if-no-files-found: error
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ledger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SH-Daily-Accounts-Windows
+          path: ledger/dist/SH-Daily-Accounts-Windows-x64.exe
+          if-no-files-found: error
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BUILD_TAG: ledger-${{ github.sha }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Publish APK and EXE
+        run: |
+          if gh release view "$BUILD_TAG" >/dev/null 2>&1; then
+            gh release upload "$BUILD_TAG" packages/*.apk packages/*.exe --clobber
+          else
+            gh release create "$BUILD_TAG" packages/*.apk packages/*.exe \
+              --target "$GITHUB_SHA" --title "SH Daily Accounts build $GITHUB_RUN_NUMBER" \
+              --notes "Offline ledger packages. Android is a debug-signed build. Export a JSON backup before replacing it with a build signed by a different key. Windows is a portable unsigned x64 executable."
+          fi

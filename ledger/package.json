@@ -1,0 +1,22 @@
+{
+  "name": "sh-daily-accounts",
+  "version": "1.0.0",
+  "description": "Offline daily ledger for SH Constructions",
+  "author": "SH Constructions",
+  "main": "desktop.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:windows": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "lk.shconstructions.accounts",
+    "productName": "SH Daily Accounts",
+    "artifactName": "SH-Daily-Accounts-Windows-x64.exe",
+    "files": ["desktop.cjs", "index.html", "style.css", "mark.webp", "store.js", "reports.js", "workbook.js", "app.js"],
+    "win": { "signAndEditExecutable": false }
+  }
+}
