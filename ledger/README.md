@@ -1,6 +1,6 @@
 # SH Daily Accounts
 
-SH Daily Accounts is the offline ledger for SH Constructions. Use it to record JCB jobs by the hour, track customer payments, pay workers and see how much cash is left after expenses. All amounts are in Sri Lankan rupees (LKR).
+SH Daily Accounts is the offline ledger for SH Constructions. Use it to record JCB jobs by the hour, track customer payments, record worker wages and see how much cash is left after expenses. All amounts are in Sri Lankan rupees (LKR).
 
 ## Open the app
 
@@ -8,11 +8,11 @@ SH Daily Accounts is the offline ledger for SH Constructions. Use it to record J
 
 | Platform | Getting started |
 | --- | --- |
-| Android | Install `SH-Daily-Accounts-Android.apk` and open **SH Daily Accounts**. Use an up-to-date Android System WebView. |
+| Android | On Android 8.0 or later, install `SH-Daily-Accounts-Android.apk` and open **SH Daily Accounts**. Use an up-to-date Android System WebView. |
 | Windows x64 | Download and run `SH-Daily-Accounts-Windows-x64.exe`. The app is portable. |
 | Browser | Extract the project files together and open the ledger's `index.html` in Chrome or Edge. In a full repository download, open `ledger/index.html`. |
 
-Create a **4 to 6 digit PIN** the first time you open the app. Each installation keeps its own ledger. To move existing records, select **Backup (JSON)** on the old device, transfer the file, then select **Restore** on the new device. For browser updates, use the same browser profile and folder path.
+Create a **PIN of 4 to 6 digits** the first time you open the app. Each installation keeps its own ledger. To move existing records, select **Backup (JSON)** on the old device, transfer the file, then select **Restore** on the new device. For browser updates, use the same browser profile and folder path.
 
 ## Record a day's work
 
@@ -35,14 +35,14 @@ Use **Edit** to correct an entry. After **Remove**, you have about eight seconds
 
 Choose **Day**, **Week** or **Month** around the reference date, or choose **Custom** and enter both dates. Weeks run Monday through Sunday. The description search narrows the entries list. Report totals and exports still cover the full selected period.
 
-Choose **Selected date range** or **Everything**, then click **Download Excel**. The workbook includes Daily Summary, Entries, Monthly Summary, Workers and Pending Payments, each with a total row. Saving an entry leaves the export until you request it.
+Choose **Selected date range** or **Everything**, then click **Download Excel**. The workbook includes Daily Summary, Entries, Monthly Summary, Workers and Pending Payments, each with a total row. The workbook downloads only when you select **Download Excel**.
 
 ## Back up, restore and lock
 
-- **Back up:** Click **Backup (JSON)** and check that the downloaded file exists. Keep a copy outside the app. The footer shows when the last backup was requested and reminds you after seven days.
-- **Restore:** Select a JSON backup, review the entry count and confirm. This replaces the current entries, workers and categories. Back up the current ledger first if you need both copies.
-- **Recover damaged data:** Download the damaged copy from the recovery panel. Then restore a valid JSON backup or choose **Start fresh**.
-- **Lock:** Click **Lock** before handing over the device. **Change PIN** requires your current PIN. The app stores a salted PIN hash. The ledger and exported files are unencrypted, so keep them on a device you trust.
+- **Back up.** Click **Backup (JSON)** and check that the downloaded file exists. Keep a copy outside the app. The footer shows when the last backup was requested and reminds you after seven days.
+- **Restore.** Select a JSON backup, review the entry count and confirm. This replaces the current entries, workers and categories. Back up the current ledger first if you need both copies.
+- **Recover damaged data.** Download the damaged copy from the recovery panel. Then restore a valid JSON backup or choose **Start fresh**.
+- **Lock.** Click **Lock** before handing over the device. **Change PIN** requires your current PIN. The app stores a salted PIN hash. The ledger and exported files are unencrypted, so keep them on a device you trust.
 
 The Android APK is debug-signed and the Windows executable is unsigned. If Android requires you to uninstall an older build before updating, make a JSON backup **before uninstalling**. A different browser profile, clearing browser data or removing the app can also make existing records unavailable.
 
@@ -54,6 +54,8 @@ The browser version runs directly from the HTML, CSS and JavaScript files. For n
 | --- | --- | --- | --- |
 | Windows | Node.js 24 on Windows | `npm install`, then `npm run build:windows` | `dist/SH-Daily-Accounts-Windows-x64.exe` |
 | Android | JDK 17, Gradle 8.9, Android SDK 35 | `gradle -p android assembleDebug` | `android/build/outputs/apk/debug/` |
+
+For the public website, repository layout and automated release process, see the [repository guide](../README.md).
 
 ## Quick checks
 
