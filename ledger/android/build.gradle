@@ -22,4 +22,7 @@ def ledgerAssets = tasks.register('copyLedgerAssets', Sync) {
     into(layout.buildDirectory.dir('generated/ledgerAssets'))
 }
 
-android.sourceSets.main.assets.srcDir(ledgerAssets)
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/ledgerAssets'))
+tasks.named('preBuild') {
+    dependsOn(ledgerAssets)
+}
