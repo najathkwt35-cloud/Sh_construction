@@ -16,7 +16,7 @@
     "appId": "lk.shconstructions.accounts",
     "productName": "SH Daily Accounts",
     "artifactName": "SH-Daily-Accounts-Windows-x64.exe",
-    "files": ["desktop.cjs", "index.html", "style.css", "mark.webp", "store.js", "reports.js", "workbook.js", "app.js"],
-    "win": { "signAndEditExecutable": false }
+    "files": ["app.ico", "desktop.cjs", "index.html", "style.css", "mark.webp", "store.js", "reports.js", "workbook.js", "app.js"],
+    "win": { "icon": "app.ico" }
   }
 }

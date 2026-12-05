@@ -30,6 +30,7 @@ if (!app.requestSingleInstanceLock()) {
     });
     window = new BrowserWindow({
       width: 1180,
+      icon: path.join(__dirname, "app.ico"),
       height: 850,
       autoHideMenuBar: true,
       webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false }

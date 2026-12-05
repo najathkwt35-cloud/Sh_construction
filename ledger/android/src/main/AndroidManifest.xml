@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="SH Daily Accounts" android:allowBackup="false"
+    <application android:icon="@drawable/sh_icon" android:label="SH Daily Accounts" android:allowBackup="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name=".LedgerActivity" android:exported="true"
             android:configChanges="orientation|screenSize|keyboardHidden">
