@@ -165,3 +165,7 @@ for(const id of ['period','day','from','to','search'])$(id).oninput=()=>{if(id==
 for(const id of ['day','from','to','entryDate'])$(id).value=localDay();
 lock();
 
+
+if (location.protocol === 'https:' && !window.LedgerAndroid || location.protocol === 'http:') {
+  document.getElementById('company-site').hidden = false;
+}
