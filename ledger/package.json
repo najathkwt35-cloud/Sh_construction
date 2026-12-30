@@ -1,6 +1,6 @@
 {
   "name": "sh-daily-accounts",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Offline daily ledger for SH Constructions",
   "author": "SH Constructions",
   "main": "desktop.cjs",

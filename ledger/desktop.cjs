@@ -29,9 +29,13 @@ if (!app.requestSingleInstanceLock()) {
       return net.fetch(pathToFileURL(path.join(__dirname, name)).href);
     });
     window = new BrowserWindow({
-      width: 1180,
+      width: 1240,
+      height: 860,
+      minWidth: 420,
+      minHeight: 620,
+      title: 'SH Daily Accounts',
+      backgroundColor: '#0f100e',
       icon: path.join(__dirname, "app.ico"),
-      height: 850,
       autoHideMenuBar: true,
       webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false }
     });

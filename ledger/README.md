@@ -1,65 +1,87 @@
-# SH Daily Accounts
+# SH Daily Accounts — v2.0.0
 
-SH Daily Accounts is the offline ledger for SH Constructions. Use it to record JCB jobs by the hour, track customer payments, record worker wages and see how much cash is left after expenses. All amounts are in Sri Lankan rupees (LKR).
+**SH Daily Accounts** is the offline daily ledger for **SH Constructions**. Record JCB hourly jobs, track paid vs. pending customer invoices, log worker wages, monitor expenses with visual charts, and export multi-sheet Excel workbooks — all in Sri Lankan rupees (**LKR**).
 
-## Open the app
+---
 
-[Download the latest Android and Windows release](https://github.com/najathkwt35-cloud/Sh_construction/releases/latest). Expand **Assets** and choose the file for your device.
+## What's New in v2.0.0
+
+- **Unified dark-gold industrial redesign** matching the SH Constructions website across Web, Windows, and Android.
+- **Interactive PIN keypad & glowing dot indicators** on the lock/setup screen for fast touch input on Android (keyboard input remains fully supported).
+- **Executive KPI cards** (`Cash balance`, `Received income`, `Salary`, `Expenses`, `Pending`) with icons, color accents, and tabular numerals.
+- **Pure-SVG live charts** (100% offline, zero external libraries):
+  - **Cashflow Overview** grouped daily bar chart with hover tooltips.
+  - **Money Mix** donut chart with center total volume and percentage legend.
+- **Quick Entry Type Tabs** (`JCB Work`, `Income`, `Salary`, `Expense`), compact 2-column form layout, and a receipt-style live calculation preview.
+- **Color-coded entry cards** with Paid/Pending badges, category icons, and **ranked horizontal progress bars** for worker salaries and expense categories.
+- **Dark native app window chrome** on both Windows (`backgroundColor: '#0f100e'`) and Android (`Theme.Material.NoActionBar` with matching `#0F100E` status/navigation bars).
+- **Clean typography fixes** replacing legacy `?` separator glyphs with proper `–`, `·`, `×`, and `→` characters.
+
+---
+
+## Download & Open
+
+[Download the latest Android and Windows release](https://github.com/najathkwt35-cloud/Sh_construction/releases/latest). Expand **Assets** and choose your platform:
 
 | Platform | Getting started |
 | --- | --- |
-| Android | On Android 8.0 or later, install `SH-Daily-Accounts-Android.apk` and open **SH Daily Accounts**. Use an up-to-date Android System WebView. |
-| Windows x64 | Download and run `SH-Daily-Accounts-Windows-x64.exe`. The app is portable. |
-| Browser | Extract the project files together and open the ledger's `index.html` in Chrome or Edge. In a full repository download, open `ledger/index.html`. |
+| **Android** | On Android 8.0 or later, install `SH-Daily-Accounts-Android.apk` and open **SH Daily Accounts**. Use an up-to-date Android System WebView. |
+| **Windows x64** | Download and run `SH-Daily-Accounts-Windows-x64.exe` (portable executable). |
+| **Browser** | Open `ledger/index.html` in Chrome or Edge (or visit `/ledger/` on the hosted site). |
 
-Create a **PIN of 4 to 6 digits** the first time you open the app. Each installation keeps its own ledger. To move existing records, select **Backup (JSON)** on the old device, transfer the file, then select **Restore** on the new device. For browser updates, use the same browser profile and folder path.
+Create a **PIN of 4 to 6 digits** the first time you open the app. Each installation stores its own local ledger. To move existing records (including when upgrading from v1.0.0), use **Backup (JSON)** on the old installation and **Restore** on the new one.
 
-## Record a day's work
+---
 
-Choose the **Entry date**, select a type, fill in the details and click **Add entry**.
+## Record a Day's Work
+
+Choose the **Entry date**, tap an **Entry Type tab** (`JCB Work`, `Income`, `Salary`, or `Expense`), fill in the details, check the live **Calculated total** receipt card, and click **Add entry**.
 
 | Type | What to enter |
 | --- | --- |
-| JCB work | Enter the hourly rate and hours worked, up to 24 per entry. Add the customer, machine and site if known. Choose **Paid** or **Pending**. |
-| Other income | Enter a description and the amount received, such as a brick sale. |
-| Salary | Pick a worker or add a name. Enter the daily rate and the fraction of a day worked. Use `0.5` for a half day or `1` for a full day. |
-| Expense | Enter the amount and choose a category such as Diesel or Repairs. You can also add a category. |
+| **JCB Work** | Hourly rate and hours worked (up to 24 h per entry). Optionally add customer, machine, and site. Choose **Paid** or **Pending**. |
+| **Other Income** | Description and amount received (e.g., brick supply, concrete block work). |
+| **Salary** | Pick or add a worker name, enter daily rate and fraction of a day (`0.5` half day, `1` full day). |
+| **Expense** | Amount and category (e.g., Diesel, Repairs, Spare parts). You can add custom categories anytime. |
 
-For example, **2.5 hours at LKR 4,500.00** gives a job total of **LKR 11,250.00**. Choose **Pending** if the customer still owes that amount. When they pay, use **Mark paid** on the original job. The ledger credits the original job date. Adding another income entry for that payment would count it twice.
+Example: **2.5 h × LKR 4,500.00 = LKR 11,250.00**. Choose **Pending** if the customer still owes that amount. When they pay, click **Mark paid** on the original row — it credits the original job date without double-counting.
 
-Use **Edit** to correct an entry. After **Remove**, you have about eight seconds to choose **Undo**. If another browser tab has changed the same entry, reopen the updated row before editing it again.
+Use **Edit** to update an entry, or **Remove** (with an 8-second **Undo** banner).
 
-## Read reports and export Excel
+---
 
-**Cash balance = received income − salaries − expenses.** The pending payments list shows outstanding JCB charges. The worker report groups salary payments by worker and month, and the expense report groups spending by category.
+## Charts, Reports & Excel Export
 
-Choose **Day**, **Week** or **Month** around the reference date, or choose **Custom** and enter both dates. Weeks run Monday through Sunday. The description search narrows the entries list. Report totals and exports still cover the full selected period.
+**Cash balance = received income − salaries − expenses.**
 
-Choose **Selected date range** or **Everything**, then click **Download Excel**. The workbook includes Daily Summary, Entries, Monthly Summary, Workers and Pending Payments, each with a total row. The workbook downloads only when you select **Download Excel**.
+- **Period filters:** `Day`, `Week` (Monday–Sunday), `Month`, or `Custom` date range.
+- **Live charts:** **Cashflow Overview** tracks daily Income, Salary, and Expenses; **Money Mix** shows percentage shares of received, spent, and pending amounts.
+- **Breakdowns:** Ranked bar lists show **Salary by worker & month** and **Expenses by category**.
+- **Search:** Filters the **Entries** list while keeping report totals and exports covering the full selected period.
+- **Excel workbook (`.xlsx`):** Choose **Selected date range** or **Everything**, then click **Download Excel** to generate 5 sheets offline: `Daily Summary`, `Entries`, `Monthly Summary`, `Workers`, and `Pending Payments`.
 
-## Back up, restore and lock
+---
 
-- **Back up.** Click **Backup (JSON)** and check that the downloaded file exists. Keep a copy outside the app. The footer shows when the last backup was requested and reminds you after seven days.
-- **Restore.** Select a JSON backup, review the entry count and confirm. This replaces the current entries, workers and categories. Back up the current ledger first if you need both copies.
-- **Recover damaged data.** Download the damaged copy from the recovery panel. Then restore a valid JSON backup or choose **Start fresh**.
-- **Lock.** Click **Lock** before handing over the device. **Change PIN** requires your current PIN. The app stores a salted PIN hash. The ledger and exported files are unencrypted, so keep them on a device you trust.
+## Back Up, Restore & Security
 
-The Android APK is debug-signed and the Windows executable is unsigned. If Android requires you to uninstall an older build before updating, make a JSON backup **before uninstalling**. A different browser profile, clearing browser data or removing the app can also make existing records unavailable.
+- **Back up:** Click **Backup (JSON)** and store the file safely outside the app. The footer warns after 7 days without a backup.
+- **Restore:** Select a JSON backup, confirm the entry count, and restore. This replaces current entries, workers, and categories.
+- **Recovery:** If storage data becomes unreadable, download the damaged copy from the recovery card, then restore a valid backup or start fresh.
+- **PIN Lock:** Click **Lock** before handing over the device. Use **Change PIN** anytime (requires current PIN). The app stores a salted PBKDF2-SHA256 PIN hash. Note that ledger records and exported files themselves are unencrypted.
 
-## Build from source
+> The Android APK is debug-signed and the Windows executable is unsigned. Always export a **JSON backup** before uninstalling an older build or switching signing keys.
 
-The browser version runs directly from the HTML, CSS and JavaScript files. For native builds, run the following commands from the `ledger` directory.
+---
+
+## Build from Source
+
+Run these commands from the `ledger/` directory:
 
 | Target | Tools | Commands | Output |
 | --- | --- | --- | --- |
-| Windows | Node.js 24 on Windows | `npm install`, then `npm run build:windows` | `dist/SH-Daily-Accounts-Windows-x64.exe` |
-| Android | JDK 17, Gradle 8.9, Android SDK 35 | `gradle -p android assembleDebug` | `android/build/outputs/apk/debug/` |
+| **Windows** | Node.js 24 on Windows | `npm install`, then `npm run build:windows` | `dist/SH-Daily-Accounts-Windows-x64.exe` |
+| **Android** | JDK 17, Gradle 8.9, Android SDK 35 | `gradle -p android assembleDebug` | `android/build/outputs/apk/debug/` |
 
-For the public website, repository layout and automated release process, see the [repository guide](../README.md).
+Both `desktop.cjs`, `package.json`, `android/build.gradle`, and `LedgerActivity.java` serve the same 7 self-contained files (`index.html`, `style.css`, `mark.webp`, `store.js`, `reports.js`, `workbook.js`, `app.js`).
 
-## Quick checks
-
-- **Two tabs:** Open the same browser ledger in both tabs. Add a job in one and an expense in the other. Both entries should appear in each tab.
-- **Backup and restore:** Back up a test entry, remove it, then restore the JSON and confirm it returns.
-- **PIN:** Lock the app, try an incorrect PIN, then unlock with the correct one.
-- **Excel:** Record the example JCB job as pending, pay a worker LKR 1,500.00 and enter LKR 500.00 for diesel. Mark the job paid. With only those entries in the selected period, the cash balance should be **LKR 9,250.00** in both the app and the exported summary.
+For the public website and automated release workflow, see the [repository guide](../README.md).

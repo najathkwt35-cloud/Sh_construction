@@ -39,7 +39,10 @@ public class LedgerActivity extends Activity {
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
+        getWindow().setStatusBarColor(0xFF0F100E);
+        getWindow().setNavigationBarColor(0xFF0F100E);
         WebView view = new WebView(this);
+        view.setBackgroundColor(0xFF0F100E);
         view.getSettings().setJavaScriptEnabled(true);
         view.getSettings().setDomStorageEnabled(true);
         view.getSettings().setAllowFileAccess(false);

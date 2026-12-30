@@ -1,16 +1,370 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SH Daily Accounts</title><link rel="stylesheet" href="style.css"></head>
-<body><header><img src="mark.webp" alt=""><strong>SH Constructions</strong><span>Daily Accounts</span><a id="company-site" hidden href="../" style="margin-left:auto;color:var(--gold)">Company website</a></header>
-<main><section id="gate"><h1 id="gateTitle">Unlock your ledger</h1><p>Basic PIN protection only. Ledger data and backup files are unencrypted.</p><form id="pinForm"><label>PIN<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" required></label><label id="repeatBox">Confirm PIN<input id="repeat" type="password" inputmode="numeric" maxlength="6"></label><button>Continue</button></form><p id="pinError" role="alert"></p></section>
-<div id="shell" hidden><div class="heading"><h1>Daily ledger<span>.</span></h1><div class="tools"><button id="backup">Backup (JSON)</button><button onclick="document.getElementById('restoreFile').click()">Restore</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button id="lock">Lock</button></div></div>
-<details><summary>Change PIN</summary><form id="pinChange"><label>Current PIN<input id="oldPin" type="password" inputmode="numeric" required></label><label>New PIN<input id="newPin" type="password" pattern="[0-9]{4,6}" inputmode="numeric" required></label><label>Confirm new PIN<input id="againPin" type="password" inputmode="numeric" required></label><button>Save PIN</button></form></details>
-<p id="status" role="status"></p><div id="undoBar" hidden role="status"><span id="undoText"></span> <button id="undo">Undo</button></div>
-<section id="recovery" hidden><h2>Recover ledger</h2><p id="damage"></p><button id="raw">Download damaged copy</button> <button id="fresh">Start fresh</button><p>Use Restore above to recover a JSON backup.</p></section>
-<div id="dashboard"><section><h2>Report period</h2><div class="filters"><label>View<select id="period"><option>Day</option><option>Week</option><option>Month</option><option>Custom</option></select></label><label>Reference date<input type="date" id="day" required></label><label id="fromBox" hidden>From<input type="date" id="from"></label><label id="toBox" hidden>Through<input type="date" id="to"></label></div><p id="rangeLabel"></p><div id="stats" class="stats"></div></section>
-<div class="grid"><section><h2>Entry details</h2><form id="entry"><label>Entry date<input type="date" id="entryDate" required></label><label>Type<select id="type"><option value="JCB">JCB work (hourly)</option><option value="Income">Other income</option><option>Salary</option><option>Expense</option></select></label>
-<label>Description<input id="description" maxlength="100" required></label><label id="workerBox">Worker<select id="worker"></select></label><label id="newWorkerBox">New worker name<input id="newWorker" maxlength="100"></label><label id="categoryBox">Expense category<select id="category"></select></label><label id="newCategoryBox">New category<input id="newCategory" maxlength="100"></label>
-<label><span id="rateLabel">Rate (LKR)</span><input id="amount" type="number" min=".01" max="999999999" step=".01" required></label><label id="hoursBox">Hours worked<input id="hours" type="number" min=".01" max="24" step=".01"></label><label id="daysBox">Days worked<input id="days" type="number" min=".01" max="1" step=".01" value="1"></label>
-<div id="jcbBox"><label>Customer (optional)<input id="customer" maxlength="100"></label><label>Machine (optional)<input id="machine" maxlength="100"></label><label>Site (optional)<input id="site" maxlength="100"></label><label>Payment status<select id="payment"><option>Paid</option><option>Pending</option></select></label></div><p id="preview"></p><button id="submitEntry">Add entry</button> <button type="button" id="cancel" hidden>Cancel edit</button></form></section>
-<div><section><h2>Entries</h2><label>Search descriptions<input type="search" id="search"></label><div id="list"></div></section><section><h2>Pending payments</h2><div id="pending"></div></section><section><h2>Salary by worker and month</h2><div id="salaries"></div></section><section><h2>Expenses by category</h2><div id="expenses"></div></section></div></div>
-<section><h2>Excel workbook</h2><div class="tools"><label>Export scope<select id="scope"><option>Selected date range</option><option>Everything</option></select></label><button id="export">Download Excel</button></div></section><footer id="backupInfo"></footer></div></div></main>
-<script src="store.js"></script><script src="reports.js"></script><script src="workbook.js"></script><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <title>SH Daily Accounts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark">
+        <img src="mark.webp" alt="SH Constructions">
+      </div>
+      <div class="brand-copy">
+        <strong>SH Constructions</strong>
+        <span>Daily Accounts <em class="currency-pill">LKR</em></span>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="offline-pill"><i class="pulse-dot"></i>Offline ledger</span>
+      <a id="company-site" class="site-link" hidden href="../">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10h2v10h5v-6h4v6h5V10h2L12 3Z"/></svg>
+        Company website
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="gate" class="gate-card">
+      <div class="gate-badge">
+        <span class="shield-ring" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm0 7a2 2 0 0 1 1 3.7V16h-2v-3.3A2 2 0 0 1 12 9Z"/></svg>
+        </span>
+        <span class="gate-kicker">Device-locked workspace</span>
+      </div>
+      <h1 id="gateTitle">Unlock your ledger</h1>
+      <p class="gate-note">Basic PIN protection only. Ledger data and backup files are unencrypted.</p>
+
+      <div id="pinDots" class="pin-dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <form id="pinForm">
+        <label>
+          PIN (4–6 digits)
+          <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" autocomplete="off" placeholder="••••" required>
+        </label>
+        <label id="repeatBox">
+          Confirm PIN
+          <input id="repeat" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••">
+        </label>
+
+        <div id="keypad" class="keypad" aria-label="PIN keypad">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" class="key-fn" data-key="clear">C</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" class="key-fn" data-key="back" aria-label="Backspace">⌫</button>
+        </div>
+
+        <button class="btn-gold btn-block" type="submit">
+          <span>Continue</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p id="pinError" role="alert"></p>
+    </section>
+
+    <div id="shell" hidden>
+      <div class="heading">
+        <div>
+          <p class="eyebrow"><i></i>Equipment · Wages · Expenses</p>
+          <h1>Daily ledger<span>.</span></h1>
+        </div>
+        <div class="tools toolbar">
+          <button id="backup" class="btn-tool" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Backup (JSON)
+          </button>
+          <button class="btn-tool" type="button" onclick="document.getElementById('restoreFile').click()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Restore
+          </button>
+          <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+          <button id="lock" class="btn-tool btn-lock" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Lock
+          </button>
+        </div>
+      </div>
+
+      <details class="pin-settings">
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9m-3 0v3m-3-3v2"/></svg>
+          Change PIN
+        </summary>
+        <form id="pinChange" class="pin-change-grid">
+          <label>Current PIN<input id="oldPin" type="password" inputmode="numeric" required></label>
+          <label>New PIN<input id="newPin" type="password" pattern="[0-9]{4,6}" inputmode="numeric" required></label>
+          <label>Confirm new PIN<input id="againPin" type="password" inputmode="numeric" required></label>
+          <button class="btn-tool" type="submit">Save PIN</button>
+        </form>
+      </details>
+
+      <p id="status" role="status"></p>
+      <div id="undoBar" hidden role="status">
+        <span class="undo-icon" aria-hidden="true">↺</span>
+        <span id="undoText"></span>
+        <button id="undo" type="button">Undo</button>
+      </div>
+
+      <section id="recovery" class="recovery-card" hidden>
+        <div class="panel-head">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3h.01"/></svg>
+            Recover ledger
+          </h2>
+        </div>
+        <p id="damage"></p>
+        <div class="tools">
+          <button id="raw" class="btn-tool" type="button">Download damaged copy</button>
+          <button id="fresh" class="btn-danger" type="button">Start fresh</button>
+        </div>
+        <p class="hint">Use Restore above to recover a JSON backup.</p>
+      </section>
+
+      <div id="dashboard">
+        <section class="period-panel">
+          <div class="panel-head">
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 10h18"/></svg>
+              Report period
+            </h2>
+            <p id="rangeLabel" class="range-pill"></p>
+          </div>
+          <div class="filters">
+            <label>View
+              <select id="period">
+                <option>Day</option>
+                <option>Week</option>
+                <option>Month</option>
+                <option>Custom</option>
+              </select>
+            </label>
+            <label>Reference date<input type="date" id="day" required></label>
+            <label id="fromBox" hidden>From<input type="date" id="from"></label>
+            <label id="toBox" hidden>Through<input type="date" id="to"></label>
+          </div>
+          <div id="stats" class="stats"></div>
+        </section>
+
+        <section id="charts" class="charts-grid" aria-label="Financial charts">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>Cashflow overview</h3>
+                <p class="chart-sub">Income, wages &amp; expenses in the selected period</p>
+              </div>
+              <div class="chart-legend" aria-hidden="true">
+                <span><i class="lg-income"></i>Income</span>
+                <span><i class="lg-salary"></i>Salary</span>
+                <span><i class="lg-expense"></i>Expenses</span>
+              </div>
+            </div>
+            <div id="flowChart" class="chart-stage"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>Money mix</h3>
+                <p class="chart-sub">Share of received, spent &amp; pending amounts</p>
+              </div>
+            </div>
+            <div id="mixChart" class="mix-stage"></div>
+          </div>
+        </section>
+
+        <div class="grid">
+          <section class="entry-panel">
+            <div class="panel-head">
+              <h2>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Entry details
+              </h2>
+            </div>
+
+            <div id="typeTabs" class="type-tabs" role="group" aria-label="Entry type">
+              <button type="button" data-type="JCB" class="active">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17h10l3-6h3v6h-2M6 17V9h5l2 4"/><circle cx="7" cy="18" r="2"/><circle cx="15" cy="18" r="2"/></svg>
+                JCB Work
+              </button>
+              <button type="button" data-type="Income">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+                Income
+              </button>
+              <button type="button" data-type="Salary">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                Salary
+              </button>
+              <button type="button" data-type="Expense">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m6-6-6 6-6-6"/></svg>
+                Expense
+              </button>
+            </div>
+
+            <form id="entry">
+              <div class="form-row">
+                <label>Entry date<input type="date" id="entryDate" required></label>
+                <label>Type
+                  <select id="type">
+                    <option value="JCB">JCB work (hourly)</option>
+                    <option value="Income">Other income</option>
+                    <option>Salary</option>
+                    <option>Expense</option>
+                  </select>
+                </label>
+              </div>
+              <label>Description<input id="description" maxlength="100" placeholder="e.g. Site levelling, brick delivery, diesel..." required></label>
+
+              <div class="form-row">
+                <label id="workerBox">Worker<select id="worker"></select></label>
+                <label id="newWorkerBox">New worker name<input id="newWorker" maxlength="100" placeholder="Enter full name"></label>
+                <label id="categoryBox">Expense category<select id="category"></select></label>
+                <label id="newCategoryBox">New category<input id="newCategory" maxlength="100" placeholder="e.g. Maintenance"></label>
+              </div>
+
+              <div class="form-row">
+                <label><span id="rateLabel">Rate (LKR)</span><input id="amount" type="number" min=".01" max="999999999" step=".01" placeholder="0.00" required></label>
+                <label id="hoursBox">Hours worked<input id="hours" type="number" min=".01" max="24" step=".01" placeholder="e.g. 2.5"></label>
+                <label id="daysBox">Days worked<input id="days" type="number" min=".01" max="1" step=".01" value="1"></label>
+              </div>
+
+              <div id="jcbBox" class="jcb-fields">
+                <div class="jcb-title">Job site details</div>
+                <div class="form-row">
+                  <label>Customer (optional)<input id="customer" maxlength="100" placeholder="Customer name"></label>
+                  <label>Machine (optional)<input id="machine" maxlength="100" placeholder="e.g. JCB 3CX"></label>
+                </div>
+                <div class="form-row">
+                  <label>Site (optional)<input id="site" maxlength="100" placeholder="Location"></label>
+                  <label>Payment status
+                    <select id="payment">
+                      <option>Paid</option>
+                      <option>Pending</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="receipt-preview">
+                <div>
+                  <span class="receipt-label">Calculated total</span>
+                  <small id="previewMeta">Enter amount to calculate</small>
+                </div>
+                <p id="preview">LKR 0.00</p>
+              </div>
+
+              <div class="entry-actions">
+                <button id="submitEntry" class="btn-gold" type="submit">Add entry</button>
+                <button type="button" id="cancel" class="btn-tool" hidden>Cancel edit</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="side-stack">
+            <section class="entries-panel">
+              <div class="panel-head">
+                <h2>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  Entries
+                </h2>
+                <span id="entryCount" class="count-pill">0</span>
+              </div>
+              <label class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span class="sr-only">Search descriptions</span>
+                <input type="search" id="search" placeholder="Search descriptions...">
+              </label>
+              <div id="list" class="record-list"></div>
+            </section>
+
+            <section class="pending-panel">
+              <div class="panel-head">
+                <h2>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Pending payments
+                </h2>
+                <span id="pendingCount" class="count-pill pill-amber">0</span>
+              </div>
+              <div id="pending" class="record-list"></div>
+            </section>
+
+            <div class="sub-grid">
+              <section>
+                <div class="panel-head">
+                  <h2>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                    Salary by worker &amp; month
+                  </h2>
+                </div>
+                <div id="salaries" class="bar-list"></div>
+              </section>
+
+              <section>
+                <div class="panel-head">
+                  <h2>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
+                    Expenses by category
+                  </h2>
+                </div>
+                <div id="expenses" class="bar-list"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <section class="export-card">
+          <div class="export-info">
+            <div class="excel-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 3v18M13 13l4 5m0-5-4 5"/></svg>
+            </div>
+            <div>
+              <h2>Excel workbook</h2>
+              <p class="export-sub">Exports a multi-sheet <code>.xlsx</code> report offline right from this device.</p>
+              <div class="sheet-pills" aria-hidden="true">
+                <span>Daily Summary</span>
+                <span>Entries</span>
+                <span>Monthly Summary</span>
+                <span>Workers</span>
+                <span>Pending Payments</span>
+              </div>
+            </div>
+          </div>
+          <div class="tools export-controls">
+            <label>Export scope
+              <select id="scope">
+                <option>Selected date range</option>
+                <option>Everything</option>
+              </select>
+            </label>
+            <button id="export" class="btn-gold" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Download Excel
+            </button>
+          </div>
+        </section>
+
+        <footer id="backupInfo"></footer>
+      </div>
+    </div>
+  </main>
+
+  <script src="store.js"></script>
+  <script src="reports.js"></script>
+  <script src="workbook.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
